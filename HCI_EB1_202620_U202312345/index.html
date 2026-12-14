@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud al Día — 3 Pantallas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="screen-switcher" aria-label="Elegir pantalla a ver">
+    <button class="switch-btn active" data-target="screen-1">Pantalla 1</button>
+    <button class="switch-btn" data-target="screen-2">Pantalla 2</button>
+    <button class="switch-btn" data-target="screen-3">Pantalla 3</button>
+    <button class="switch-btn" data-target="all">Ver las 3</button>
+  </nav>
+
+  <main class="phones-stage" id="phonesStage">
+    <!-- =========================================================
+         PANTALLA 1: RUTINA / MOLESTIAS LEVES
+    ========================================================== -->
+    <section class="phone-wrapper" id="screen-1">
+      <div class="segment-label">
+        <span class="segment-tag">Pantalla 1</span>
+        <h2>Rutina / Molestias leves</h2>
+      </div>
+
+      <article class="phone-frame" aria-label="Mockup móvil Pantalla 1">
+        <header class="app-topbar">
+          <button class="icon-btn" aria-label="Abrir menú" data-toast="Menú principal abierto">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="brand-title">SALUD AL DÍA</span>
+          <button class="icon-btn profile-btn" aria-label="Perfil de usuario" data-toast="Perfil: María López">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="app-body">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <input type="text" id="searchInput1" placeholder="Buscar síntoma, médico o sede..." aria-label="Buscar síntoma, médico o sede" />
+          </div>
+
+          <div class="section-block">
+            <p class="block-caption">Filtros rápidos</p>
+            <div class="quick-filters" role="group" aria-label="Filtros rápidos">
+              <button class="chip active" data-filter="cerca">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2" />
+                </svg>
+                Más cerca
+              </button>
+              <button class="chip" data-filter="rapido">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
+                Hoy mismo
+              </button>
+              <button class="chip" data-filter="economico">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+                  <rect x="3" y="6" width="18" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+                Menor pago
+              </button>
+            </div>
+          </div>
+
+          <div class="card card-soft-blue" id="sedeCard">
+            <div class="ai-badge">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
+              </svg>
+              Sugerencia IA: menor viaje y espera
+            </div>
+
+            <div class="info-rows">
+              <div class="info-row">
+                <span class="info-label">Sede</span>
+                <strong class="info-value" id="sedeNombre">Centro Médico Jesús María</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Tiempo de espera</span>
+                <strong class="info-value" id="sedeTiempo">15 min · 10 min viaje</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Copago</span>
+                <strong class="info-value price-tag" id="sedeCopago">S/ 15</strong>
+              </div>
+            </div>
+
+            <div class="slots-section">
+              <p class="slots-title">Horarios disponibles</p>
+              <div class="slots-grid" id="slotsGrid" role="radiogroup" aria-label="Horarios disponibles">
+                <button class="slot-btn selected" data-time="09:30 AM">09:30 AM</button>
+                <button class="slot-btn" data-time="10:00 AM">10:00 AM</button>
+                <button class="slot-btn" data-time="10:30 AM">10:30 AM</button>
+                <button class="slot-btn" data-time="11:15 AM">11:15 AM</button>
+                <button class="slot-btn" data-time="12:00 PM">12:00 PM</button>
+                <button class="slot-btn" data-time="03:30 PM">03:30 PM</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-actions">
+            <button class="btn-primary-orange" id="btnReservar1">
+              Reservar turno
+            </button>
+            <div class="secondary-links-row">
+              <button class="link-action" id="btnMasSedes">Ver más sedes</button>
+              <button class="link-action" id="btnEditarFiltros">Ajustar filtros / Editar</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="android-navbar" aria-label="Navegación del sistema Android">
+          <button class="nav-shape-btn" aria-label="Aplicaciones recientes" data-toast="Aplicaciones recientes">
+            <span class="shape-square"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Inicio" data-toast="Pantalla de inicio">
+            <span class="shape-circle"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Volver atrás" data-toast="Atrás">
+            <span class="shape-triangle"></span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: MADRES / CUIDADORES
+    ========================================================== -->
+    <section class="phone-wrapper hidden" id="screen-2">
+      <div class="segment-label">
+        <span class="segment-tag">Pantalla 2</span>
+        <h2>Madres / Cuidadores</h2>
+      </div>
+
+      <article class="phone-frame" aria-label="Mockup móvil Pantalla 2">
+        <header class="app-topbar">
+          <button class="icon-btn" aria-label="Abrir menú" data-toast="Menú principal abierto">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="brand-title">SALUD AL DÍA</span>
+          <button class="icon-btn profile-btn" aria-label="Perfil de usuario" data-toast="Perfil: Madre / Cuidadora">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="app-body">
+          <div class="flow-banner-blue" role="status">
+            <p class="flow-text">
+              <strong>Flujo en 3 pasos:</strong><br />
+              1. Campaña → 2. Requisitos → <strong>3. Confirmar</strong>
+            </p>
+            <div class="step-dots" aria-hidden="true">
+              <span class="dot done"></span>
+              <span class="dot done"></span>
+              <span class="dot current"></span>
+            </div>
+          </div>
+
+          <div class="card card-clean">
+            <div class="card-header-line">
+              <span class="pill-blue">Campaña Infantil</span>
+              <span class="cupos-badge" id="cuposBadge">8 disp...</span>
+            </div>
+
+            <div class="info-rows">
+              <div class="info-row">
+                <span class="info-label">Campaña</span>
+                <strong class="info-value">Vacunación y Control Niño Sano</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Edad</span>
+                <strong class="info-value">2 a 11 años</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Cupos</span>
+                <strong class="info-value" id="cuposTexto">8 disp... (Turno mañana)</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Requisitos</span>
+                <strong class="info-value">DNI / carnet</strong>
+              </div>
+            </div>
+
+            <div class="minor-selector-box">
+              <label for="selectMenor" class="minor-label">Seleccionar menor a cargo:</label>
+              <select id="selectMenor" class="minor-select">
+                <option value="mateo" selected>Mateo Torres (5 años) · DNI verificado</option>
+                <option value="sofia">Sofía Torres (9 años) · DNI verificado</option>
+                <option value="lucas">Lucas Torres (1 año) · Fuera de rango</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-verified-box" id="statusBoxMenor" role="status" aria-live="polite">
+            <span class="status-icon" id="statusIconMenor">✓</span>
+            <span id="statusTextMenor">Cumple requisitos / Cupo verificado</span>
+          </div>
+
+          <div class="dual-buttons-row">
+            <button class="btn-secondary-outline" id="btnAtras2">Atrás</button>
+            <button class="btn-primary-orange" id="btnConfirmar2">Confirmar reserva</button>
+          </div>
+        </div>
+
+        <footer class="android-navbar" aria-label="Navegación del sistema Android">
+          <button class="nav-shape-btn" aria-label="Aplicaciones recientes" data-toast="Aplicaciones recientes">
+            <span class="shape-square"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Inicio" data-toast="Pantalla de inicio">
+            <span class="shape-circle"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Volver atrás" data-toast="Atrás">
+            <span class="shape-triangle"></span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: ADULTOS MAYORES / BAJA EXPERIENCIA
+    ========================================================== -->
+    <section class="phone-wrapper hidden" id="screen-3">
+      <div class="segment-label">
+        <span class="segment-tag">Pantalla 3</span>
+        <h2>Adultos mayores / Baja experiencia</h2>
+      </div>
+
+      <article class="phone-frame senior-mode" aria-label="Mockup móvil Pantalla 3">
+        <header class="app-topbar">
+          <button class="icon-btn" aria-label="Abrir menú" data-toast="Menú de ayuda abierto">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.4" fill="none">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="brand-title">SALUD AL DÍA</span>
+          <button class="icon-btn profile-btn" aria-label="Perfil de usuario" data-toast="Perfil: Don Jorge (68 años)">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.2" fill="none">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="app-body senior-body">
+          <h3 class="senior-question">¿Qué chequeo o ayuda buscas hoy?</h3>
+
+          <div class="senior-options-list" role="list">
+            <button class="senior-option-card" role="listitem" data-option="Chequeo general">
+              <div class="option-text-group">
+                <span class="option-title">Chequeo general</span>
+                <span class="option-sub">Revisión médica de rutina</span>
+              </div>
+              <span class="option-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="senior-option-card" role="listitem" data-option="Ver mis citas">
+              <div class="option-text-group">
+                <span class="option-title">Ver mis citas</span>
+                <span class="option-sub">Revisar día, hora y lugar</span>
+              </div>
+              <span class="option-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="senior-option-card" role="listitem" data-option="Pedir ayuda">
+              <div class="option-text-group">
+                <span class="option-title">Pedir ayuda</span>
+                <span class="option-sub">Hablar con un orientador</span>
+              </div>
+              <span class="option-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="senior-option-card voice-card" id="btnVoz3" role="listitem">
+              <div class="voice-left">
+                <span class="mic-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.3" fill="none">
+                    <rect x="9" y="2" width="6" height="11" rx="3" />
+                    <path d="M5 10a7 7 0 0 0 14 0" />
+                    <line x1="12" y1="17" x2="12" y2="22" />
+                    <line x1="8" y1="22" x2="16" y2="22" />
+                  </svg>
+                </span>
+                <div class="option-text-group">
+                  <span class="option-title">Hablar por voz (Opcional)</span>
+                  <span class="option-sub" id="voiceStatusText">Toca y di lo que necesitas</span>
+                </div>
+              </div>
+              <span class="option-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="family-share-card">
+            <div class="family-header">
+              <strong>Compartir resumen con familiar</strong>
+              <span class="family-tag">Hija: Ana</span>
+            </div>
+            <ul class="summary-lines" id="seniorSummaryLines">
+              <li>• Selección: <strong id="selectedOptionText">Chequeo general</strong></li>
+              <li>• Próximo turno sugerido: <strong>Mañana, 10:00 AM</strong></li>
+            </ul>
+            <div class="family-actions">
+              <button class="btn-secondary-outline btn-compact" id="btnContinuar3">Continuar →</button>
+              <button class="btn-primary-orange btn-compact" id="btnEnviarFamiliar">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="android-navbar" aria-label="Navegación del sistema Android">
+          <button class="nav-shape-btn" aria-label="Aplicaciones recientes" data-toast="Aplicaciones recientes">
+            <span class="shape-square"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Inicio" data-toast="Pantalla de inicio">
+            <span class="shape-circle"></span>
+          </button>
+          <button class="nav-shape-btn" aria-label="Volver atrás" data-toast="Atrás">
+            <span class="shape-triangle"></span>
+          </button>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
